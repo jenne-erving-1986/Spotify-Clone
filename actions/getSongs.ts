@@ -5,9 +5,11 @@ import { cookies } from "next/headers";
 
 
 const getSongs = async (): Promise<Song[]> => {
-    const supabase = createServerComponentClient({
-        cookies: await cookies
-    });
+    const cookieStore = await cookies();
+
+const supabase = createServerComponentClient({
+  cookies: () => cookieStore
+});
 
     const { data, error } = await supabase
     .from('songs')
@@ -15,8 +17,10 @@ const getSongs = async (): Promise<Song[]> => {
     .order('created_at', { ascending: false });
 
     if (error) {
-        console.log(error);
-    }
+    console.error("Error fetching songs:", error);
+}
+
+console.log("Songs fetched:", data);
 
     return (data as any) || [];
  };

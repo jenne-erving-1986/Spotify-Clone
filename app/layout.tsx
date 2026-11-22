@@ -6,7 +6,7 @@ import SupabaseProvider from "@/providers/SupabaseProvider";
 import UserProvider from "@/providers/UserProvider";
 import ModalProvider from "@/providers/ModalProvider";
 import ToasterProvider from "@/providers/ToasterProvider";
-
+import getSongsByUserId from "@/actions/getSongsByUserId";
 
 
 
@@ -19,7 +19,15 @@ export const metadata: Metadata = {
   description: "Listen to your favorite music and discover new artists with our Spotify clone app.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export const revalidate = 0;
+
+export default async function RootLayout({ 
+  children,
+}: { 
+  children: React.ReactNode
+}) {
+  const userSongs = await getSongsByUserId();
+
   return (
     <html
       lang="en"
@@ -30,7 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SupabaseProvider>
           <UserProvider>
             <ModalProvider />
-            <Sidebar>
+            <Sidebar songs={userSongs}>
               {children}
             </Sidebar>
           </UserProvider>
