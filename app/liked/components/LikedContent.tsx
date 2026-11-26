@@ -6,6 +6,7 @@ import { useUser } from "@/hooks/useUser";
 import { useEffect } from "react";
 import MediaItem from "@/components/MediaItem";
 import LikeButton from "@/components/Likebutton";
+import useOnPlay from "@/hooks/useOnPlay";
 
 
 
@@ -20,6 +21,8 @@ const LikedContent: React.FC<LikedContentProps> = ({
     const router = useRouter();
     const { isLoading, user } = useUser();
 
+    const onPlay = useOnPlay(songs);
+    
     useEffect(() => {
         if (!isLoading && !user) {
             router.replace('/');
@@ -51,7 +54,7 @@ const LikedContent: React.FC<LikedContentProps> = ({
              >
                 <div className="flex-1">
                     <MediaItem 
-                    onClick={() => {}}
+                    onClick={(id: string) => onPlay(id)}
                     data={song}
                     />
                 </div>
